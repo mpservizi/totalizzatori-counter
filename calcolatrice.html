@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calcolatrice - Gestione Contatori Offlaga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#006d77" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Calcolatrice</p>
+        <p class="subtitle">
+          Inserisci tutte le voci necessarie, leggi il totale automatico e poi
+          riportalo sul quaderno e nella pagina di chiusura.
+        </p>
+      </header>
+
+      <section class="panel quick-links" aria-label="Navigazione">
+        <a class="btn btn-outline" href="index.html">Home</a>
+        <a class="btn btn-outline" href="totalizzatori.html">Totalizzatori</a>
+        <a class="btn btn-outline" href="chiusura.html">Chiusura giornata</a>
+      </section>
+
+      <section class="panel" aria-label="Calcolatrice importi">
+        <div class="calculator-total-card">
+          <p class="closing-label">Totale calcolato</p>
+          <p id="calculatorTotal" class="closing-value">0,00€</p>
+        </div>
+
+        <div class="calculator-entry-box">
+          <label class="price-field" for="calculatorInput">
+            <span>Inserisci importo e premi Invio</span>
+            <input
+              id="calculatorInput"
+              class="price-input calculator-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+            />
+          </label>
+          <button id="clearRowsButton" class="btn btn-outline" type="button">
+            Reset lista
+          </button>
+        </div>
+
+        <div id="calculatorRows" class="calculator-list"></div>
+      </section>
+    </main>
+
+    <script src="calcolatrice.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/service-worker.js")
+          .catch(console.error);
+      }
+    </script>
+  </body>
+</html>

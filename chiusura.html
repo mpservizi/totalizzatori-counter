@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chiusura Giornata - Gestione Contatori Offlaga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#006d77" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Chiusura Giornata</p>
+      </header>
+
+      <section class="panel quick-links" aria-label="Navigazione">
+        <a class="btn btn-outline" href="index.html">Home</a>
+        <a class="btn btn-outline" href="totalizzatori.html"
+          >Vai a totalizzatori</a
+        >
+        <a class="btn btn-outline" href="calcolatrice.html">Calcolatrice</a>
+      </section>
+
+      <section class="panel" aria-label="Dati importati dai totalizzatori">
+        <h2>Valori importati dai totalizzatori</h2>
+        <div class="closing-grid">
+          <article class="closing-card">
+            <p class="closing-label">Litri totali</p>
+            <p id="closingLiters" class="closing-value">0 L</p>
+          </article>
+          <article class="closing-card">
+            <p class="closing-label">Importo totale</p>
+            <p id="closingAmount" class="closing-value">0,00€</p>
+          </article>
+        </div>
+        <p class="subtitle">
+          Questi valori vengono aggiornati automaticamente dalla pagina
+          totalizzatori.
+        </p>
+      </section>
+
+      <section class="panel" aria-label="Calcoli di chiusura">
+        <h2>Altri campi di chiusura</h2>
+        <div class="table-wrap">
+          <table class="closing-table responsive-table">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Indoor</th>
+                <th>Outdoor</th>
+                <th>Totale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-payment-row="carte">
+                <td data-label="Tipo">Carte</td>
+                <td data-label="Indoor">
+                  <input
+                    class="closing-input indoor"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                  />
+                </td>
+                <td data-label="Outdoor">
+                  <input
+                    class="closing-input outdoor"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                  />
+                </td>
+                <td class="money row-total" data-label="Totale">0,00€</td>
+              </tr>
+              <tr data-payment-row="conto-locale">
+                <td data-label="Tipo">Conto locale</td>
+                <td data-label="Indoor">
+                  <input
+                    class="closing-input indoor"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                  />
+                </td>
+                <td data-label="Outdoor">
+                  <input
+                    class="closing-input outdoor"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="0,00"
+                  />
+                </td>
+                <td class="money row-total" data-label="Totale">0,00€</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="closing-calc-grid">
+          <label class="price-field" for="bnaInput">
+            <span>BNA (prelievi self)</span>
+            <input
+              id="bnaInput"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+            />
+          </label>
+
+          <label class="price-field" for="operatorCashInput">
+            <span>Contanti operatore</span>
+            <input
+              id="operatorCashInput"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+            />
+          </label>
+
+          <label class="price-field" for="coinGivenInput">
+            <span>Monete date</span>
+            <input
+              id="coinGivenInput"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+            />
+          </label>
+
+          <label class="price-field" for="coinReceivedInput">
+            <span>Monete ricevute</span>
+            <input
+              id="coinReceivedInput"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+            />
+          </label>
+
+          <article class="closing-card">
+            <p class="closing-label">Contanti calcolati</p>
+            <p id="closingCash" class="closing-value">0,00€</p>
+            <p id="closingCashFormula" class="subtitle"></p>
+          </article>
+
+          <article class="closing-card">
+            <p class="closing-label">Contanti rilevati</p>
+            <p id="actualCash" class="closing-value">0,00€</p>
+            <p id="actualCashFormula" class="subtitle"></p>
+          </article>
+
+          <article class="closing-card">
+            <p class="closing-label">Differenza</p>
+            <p id="cashDifference" class="closing-value">0,00€</p>
+            <p id="cashDifferenceFormula" class="subtitle"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="chiusura.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/service-worker.js")
+          .catch(console.error);
+      }
+    </script>
+  </body>
+</html>

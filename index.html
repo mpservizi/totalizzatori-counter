@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing - Gestione Contatori Offlaga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#006d77" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Gestione Contatori Offlaga</p>
+        <h1>Menu Operativo</h1>
+        <p class="subtitle">
+          Seleziona la pagina da usare per la giornata: inserimento
+          totalizzatori o calcoli di chiusura.
+        </p>
+      </header>
+
+      <section class="panel landing-grid" aria-label="Selezione pagina">
+        <a class="landing-card" href="totalizzatori.html">
+          <h2>Totalizzatori</h2>
+          <p>
+            Inserimento contatori, prezzi prodotto e riepilogo litri/importi.
+          </p>
+        </a>
+
+        <a class="landing-card" href="chiusura.html">
+          <h2>Chiusura giornata</h2>
+          <p>
+            Calcoli di fine giornata con litri totali e importo totale
+            importati.
+          </p>
+        </a>
+
+        <a class="landing-card" href="calcolatrice.html">
+          <h2>Calcolatrice</h2>
+          <p>
+            Inserisci un numero libero di voci e ottieni il totale automatico da
+            riportare sul quaderno.
+          </p>
+        </a>
+      </section>
+    </main>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/service-worker.js")
+          .catch(console.error);
+      }
+    </script>
+  </body>
+</html>

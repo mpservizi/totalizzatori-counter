@@ -1,0 +1,17 @@
+{
+  "name": "Gestione Contatori Offlaga",
+  "short_name": "Contatori",
+  "description": "Applicazione per la gestione dei contatori carburante e chiusura giornata con supporto offline",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#006d77",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Totalizzatori - Gestione Contatori Offlaga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#006d77" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Gestione Contatori Offlaga</p>
+      </header>
+
+      <section class="panel quick-links" aria-label="Navigazione">
+        <a class="btn btn-outline" href="index.html">Home</a>
+        <a class="btn btn-outline" href="chiusura.html">Calcoli di chiusura</a>
+        <a class="btn btn-outline" href="calcolatrice.html">Calcolatrice</a>
+        <button
+          id="resetButton"
+          class="btn btn-danger quick-links-danger"
+          type="button"
+        >
+          Azzera tutto
+        </button>
+      </section>
+
+      <section class="panel" aria-label="Prezzi prodotti">
+        <h2>Prezzi prodotti (€/L)</h2>
+        <div class="prices-grid">
+          <label class="price-field" for="price-ssp">
+            <span>SSP</span>
+            <input
+              id="price-ssp"
+              class="price-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="Es. 1,859"
+            />
+          </label>
+          <label class="price-field" for="price-gasolio">
+            <span>Gasolio</span>
+            <input
+              id="price-gasolio"
+              class="price-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="Es. 1,739"
+            />
+          </label>
+          <label class="price-field" for="price-gpl">
+            <span>GPL</span>
+            <input
+              id="price-gpl"
+              class="price-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="Es. 0,759"
+            />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Inserimento totalizzatori">
+        <div class="toolbar">
+          <h2>Totalizzatori</h2>
+          <div class="toolbar-actions">
+            <button id="saveButton" class="btn btn-primary" type="button">
+              Salva dati
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Pompa</th>
+                <th>Prodotto</th>
+                <th>Contatore Prima</th>
+                <th>Contatore Dopo</th>
+                <th>Litri erogati</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="pumpsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel summary-panel" aria-label="Riepilogo giornaliero">
+        <h2>Riepilogo</h2>
+        <div class="summary-grid" id="summaryGrid"></div>
+      </section>
+    </main>
+
+    <template id="pumpRowTemplate">
+      <tr>
+        <td class="pump-name" data-label="Pompa"></td>
+        <td data-label="Prodotto"><span class="badge fuel-type"></span></td>
+        <td data-label="Contatore Prima">
+          <input
+            class="counter-input before"
+            type="text"
+            inputmode="numeric"
+            maxlength="7"
+            placeholder="Es. 0123456"
+          />
+        </td>
+        <td data-label="Contatore Dopo">
+          <input
+            class="counter-input after"
+            type="text"
+            inputmode="numeric"
+            maxlength="7"
+            placeholder="Es. 0123999"
+          />
+        </td>
+        <td class="liters" data-label="Litri erogati">0</td>
+        <td class="note" data-label="Note">-</td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("/service-worker.js")
+          .catch(console.error);
+      }
+    </script>
+  </body>
+</html>
