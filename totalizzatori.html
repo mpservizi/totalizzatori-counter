@@ -80,20 +80,46 @@
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table class="responsive-table">
-            <thead>
-              <tr>
-                <th>Pompa</th>
-                <th>Prodotto</th>
-                <th>Contatore Prima</th>
-                <th>Contatore Dopo</th>
-                <th>Litri erogati</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody id="pumpsBody"></tbody>
-          </table>
+        <div class="split-block">
+          <div class="split-header">
+            <h3>Prima</h3>
+            <div class="split-header-actions" id="copyByFuelBefore"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th>Pompa</th>
+                  <th>Prodotto</th>
+                  <th>Contatore Prima</th>
+                  <th>Copia singola</th>
+                </tr>
+              </thead>
+              <tbody id="pumpsBeforeBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-block">
+          <div class="split-header">
+            <h3>Dopo</h3>
+            <div class="split-header-actions" id="copyByFuelAfter"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th>Pompa</th>
+                  <th>Prodotto</th>
+                  <th>Contatore Dopo</th>
+                  <th>Copia singola</th>
+                  <th>Litri erogati</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody id="pumpsAfterBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -103,7 +129,7 @@
       </section>
     </main>
 
-    <template id="pumpRowTemplate">
+    <template id="pumpBeforeRowTemplate">
       <tr>
         <td class="pump-name" data-label="Pompa"></td>
         <td data-label="Prodotto"><span class="badge fuel-type"></span></td>
@@ -116,6 +142,21 @@
             placeholder="Es. 0123456"
           />
         </td>
+        <td data-label="Copia singola">
+          <button
+            class="btn btn-outline btn-mini copy-before-to-after"
+            type="button"
+          >
+            Prima -> Dopo
+          </button>
+        </td>
+      </tr>
+    </template>
+
+    <template id="pumpAfterRowTemplate">
+      <tr>
+        <td class="pump-name" data-label="Pompa"></td>
+        <td data-label="Prodotto"><span class="badge fuel-type"></span></td>
         <td data-label="Contatore Dopo">
           <input
             class="counter-input after"
@@ -124,6 +165,14 @@
             maxlength="7"
             placeholder="Es. 0123999"
           />
+        </td>
+        <td data-label="Copia singola">
+          <button
+            class="btn btn-outline btn-mini copy-after-to-before"
+            type="button"
+          >
+            Dopo -> Prima
+          </button>
         </td>
         <td class="liters" data-label="Litri erogati">0</td>
         <td class="note" data-label="Note">-</td>

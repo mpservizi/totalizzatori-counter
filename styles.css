@@ -295,6 +295,38 @@ h1 {
   gap: 8px;
 }
 
+.split-block {
+  border: 1px solid #e6edf2;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fbfcfd;
+}
+
+.split-block + .split-block {
+  margin-top: 12px;
+}
+
+.split-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.split-header h3 {
+  margin: 0;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-size: 1.02rem;
+}
+
+.split-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .btn {
   border: 0;
   border-radius: 10px;
@@ -334,6 +366,12 @@ h1 {
   background: #fff;
   color: #33424f;
   border: 1px solid #c8d2da;
+}
+
+.btn-mini {
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
 }
 
 .table-wrap {
@@ -447,6 +485,19 @@ th {
   .quick-links .btn,
   .toolbar-actions .btn,
   .landing-card {
+    width: 100%;
+  }
+
+  .split-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .split-header-actions {
+    justify-content: stretch;
+  }
+
+  .split-header-actions .btn {
     width: 100%;
   }
 
