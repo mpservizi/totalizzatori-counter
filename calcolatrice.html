@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calcolatrice - Gestione Contatori Offlaga</title>
+    <title>Calculator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,38 +18,34 @@
   <body>
     <main class="page-shell">
       <header class="hero">
-        <p class="eyebrow">Calcolatrice</p>
-        <p class="subtitle">
-          Inserisci tutte le voci necessarie, leggi il totale automatico e poi
-          riportalo sul quaderno e nella pagina di chiusura.
-        </p>
+        <p class="eyebrow">Calculator</p>
       </header>
 
-      <section class="panel quick-links" aria-label="Navigazione">
+      <section class="panel quick-links" aria-label="Pages">
         <a class="btn btn-outline" href="index.html">Home</a>
-        <a class="btn btn-outline" href="totalizzatori.html">Totalizzatori</a>
-        <a class="btn btn-outline" href="chiusura.html">Chiusura giornata</a>
+        <a class="btn btn-outline" href="totalizzatori.html">Counters</a>
+        <a class="btn btn-outline" href="chiusura.html">Close</a>
       </section>
 
-      <section class="panel" aria-label="Calcolatrice importi">
+      <section class="panel" aria-label="Calculator">
         <div class="calculator-total-card">
-          <p class="closing-label">Totale calcolato</p>
-          <p id="calculatorTotal" class="closing-value">0,00€</p>
+          <p class="closing-label">Total</p>
+          <p id="calculatorTotal" class="closing-value">€0.00</p>
         </div>
 
         <div class="calculator-entry-box">
           <label class="price-field" for="calculatorInput">
-            <span>Inserisci importo e premi Invio</span>
+            <span>Amount · press Enter</span>
             <input
               id="calculatorInput"
               class="price-input calculator-input"
               type="text"
               inputmode="decimal"
-              placeholder="0,00"
+              placeholder="0.00"
             />
           </label>
           <button id="clearRowsButton" class="btn btn-outline" type="button">
-            Reset lista
+            Clear
           </button>
         </div>
 

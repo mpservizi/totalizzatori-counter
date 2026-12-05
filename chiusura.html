@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chiusura Giornata - Gestione Contatori Offlaga</title>
+    <title>Daily close</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,87 +18,174 @@
   <body>
     <main class="page-shell">
       <header class="hero">
-        <p class="eyebrow">Chiusura Giornata</p>
+        <p class="eyebrow">Daily close</p>
       </header>
 
-      <section class="panel quick-links" aria-label="Navigazione">
+      <section class="panel quick-links" aria-label="Pages">
         <a class="btn btn-outline" href="index.html">Home</a>
-        <a class="btn btn-outline" href="totalizzatori.html"
-          >Vai a totalizzatori</a
-        >
-        <a class="btn btn-outline" href="calcolatrice.html">Calcolatrice</a>
+        <a class="btn btn-outline" href="totalizzatori.html">Counters</a>
+        <a class="btn btn-outline" href="calcolatrice.html">Calculator</a>
       </section>
 
-      <section class="panel" aria-label="Dati importati dai totalizzatori">
-        <h2>Valori importati dai totalizzatori</h2>
-        <div class="closing-grid">
-          <article class="closing-card">
-            <p class="closing-label">Litri totali</p>
-            <p id="closingLiters" class="closing-value">0 L</p>
-          </article>
-          <article class="closing-card">
-            <p class="closing-label">Importo totale</p>
-            <p id="closingAmount" class="closing-value">0,00€</p>
-          </article>
-        </div>
-        <p class="subtitle">
-          Questi valori vengono aggiornati automaticamente dalla pagina
-          totalizzatori.
-        </p>
-      </section>
-
-      <section class="panel" aria-label="Calcoli di chiusura">
-        <h2>Altri campi di chiusura</h2>
+      <section class="panel" aria-label="Fuel totals">
+        <h2>Fuel totals</h2>
         <div class="table-wrap">
           <table class="closing-table responsive-table">
             <thead>
               <tr>
-                <th>Tipo</th>
-                <th>Indoor</th>
-                <th>Outdoor</th>
-                <th>Totale</th>
+                <th>Fuel</th>
+                <th>Litres</th>
+                <th>Price (€/L)</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-fuel-row="SSP">
+                <td data-label="Fuel"><span class="badge ssp">Petrol</span></td>
+                <td data-label="Litres">
+                  <div class="closing-input-with-unit">
+                    <input
+                      class="closing-input closing-product-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-field="liters"
+                      aria-label="Petrol litres"
+                    />
+                    <span>L</span>
+                  </div>
+                </td>
+                <td data-label="Price">
+                  <div class="closing-input-with-unit">
+                    <input
+                      class="closing-input closing-product-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-field="price"
+                      aria-label="Petrol price"
+                    />
+                    <span>€/L</span>
+                  </div>
+                </td>
+                <td class="money product-amount" data-label="Amount">€0.00</td>
+              </tr>
+              <tr data-fuel-row="Gasolio">
+              <td data-label="Fuel"><span class="badge gasolio">Diesel</span></td>
+              <td data-label="Litres">
+                  <div class="closing-input-with-unit">
+                    <input
+                      class="closing-input closing-product-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-field="liters"
+                      aria-label="Diesel litres"
+                    />
+                    <span>L</span>
+                  </div>
+                </td>
+                <td data-label="Price">
+                  <div class="closing-input-with-unit">
+                    <input
+                      class="closing-input closing-product-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-field="price"
+                      aria-label="Diesel price"
+                    />
+                    <span>€/L</span>
+                  </div>
+                </td>
+                <td class="money product-amount" data-label="Amount">€0.00</td>
+              </tr>
+              <tr data-fuel-row="GPL">
+                <td data-label="Fuel"><span class="badge gpl">LPG</span></td>
+                <td data-label="Litres">
+                  <div class="closing-input-with-unit">
+                    <input
+                      class="closing-input closing-product-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-field="liters"
+                      aria-label="LPG litres"
+                    />
+                    <span>L</span>
+                  </div>
+                </td>
+                <td data-label="Price">
+                  <div class="closing-input-with-unit">
+                    <input
+                      class="closing-input closing-product-input"
+                      type="text"
+                      inputmode="decimal"
+                      data-field="price"
+                      aria-label="LPG price"
+                    />
+                    <span>€/L</span>
+                  </div>
+                </td>
+                <td class="money product-amount" data-label="Amount">€0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <article class="closing-card closing-total-card">
+          <p class="closing-label">Daily total</p>
+          <p id="closingAmount" class="closing-value">€0.00</p>
+        </article>
+        <p class="subtitle">Edit if needed.</p>
+      </section>
+
+      <section class="panel" aria-label="Payments and cash">
+        <h2>Payments & cash</h2>
+        <div class="table-wrap">
+          <table class="closing-table responsive-table">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Inside</th>
+                <th>Outside</th>
+                <th>Total</th>
               </tr>
             </thead>
             <tbody>
               <tr data-payment-row="carte">
-                <td data-label="Tipo">Carte</td>
-                <td data-label="Indoor">
+                <td data-label="Type">Cards</td>
+                <td data-label="Inside">
                   <input
                     class="closing-input indoor"
                     type="text"
                     inputmode="decimal"
-                    placeholder="0,00"
+                    placeholder="0.00"
                   />
                 </td>
-                <td data-label="Outdoor">
+                <td data-label="Outside">
                   <input
                     class="closing-input outdoor"
                     type="text"
                     inputmode="decimal"
-                    placeholder="0,00"
+                    placeholder="0.00"
                   />
                 </td>
-                <td class="money row-total" data-label="Totale">0,00€</td>
+                <td class="money row-total" data-label="Total">€0.00</td>
               </tr>
               <tr data-payment-row="conto-locale">
-                <td data-label="Tipo">Conto locale</td>
-                <td data-label="Indoor">
+                <td data-label="Type">Local account</td>
+                <td data-label="Inside">
                   <input
                     class="closing-input indoor"
                     type="text"
                     inputmode="decimal"
-                    placeholder="0,00"
+                    placeholder="0.00"
                   />
                 </td>
-                <td data-label="Outdoor">
+                <td data-label="Outside">
                   <input
                     class="closing-input outdoor"
                     type="text"
                     inputmode="decimal"
-                    placeholder="0,00"
+                    placeholder="0.00"
                   />
                 </td>
-                <td class="money row-total" data-label="Totale">0,00€</td>
+                <td class="money row-total" data-label="Total">€0.00</td>
               </tr>
             </tbody>
           </table>
@@ -106,64 +193,64 @@
 
         <div class="closing-calc-grid">
           <label class="price-field" for="bnaInput">
-            <span>BNA (prelievi self)</span>
+            <span>Self-service</span>
             <input
               id="bnaInput"
               class="closing-input"
               type="text"
               inputmode="decimal"
-              placeholder="0,00"
+              placeholder="0.00"
             />
           </label>
 
           <label class="price-field" for="operatorCashInput">
-            <span>Contanti operatore</span>
+            <span>Operator cash</span>
             <input
               id="operatorCashInput"
               class="closing-input"
               type="text"
               inputmode="decimal"
-              placeholder="0,00"
+              placeholder="0.00"
             />
           </label>
 
           <label class="price-field" for="coinGivenInput">
-            <span>Monete date</span>
+            <span>Coins out</span>
             <input
               id="coinGivenInput"
               class="closing-input"
               type="text"
               inputmode="decimal"
-              placeholder="0,00"
+              placeholder="0.00"
             />
           </label>
 
           <label class="price-field" for="coinReceivedInput">
-            <span>Monete ricevute</span>
+            <span>Coins in</span>
             <input
               id="coinReceivedInput"
               class="closing-input"
               type="text"
               inputmode="decimal"
-              placeholder="0,00"
+              placeholder="0.00"
             />
           </label>
 
           <article class="closing-card">
-            <p class="closing-label">Contanti calcolati</p>
-            <p id="closingCash" class="closing-value">0,00€</p>
+            <p class="closing-label">Cash expected</p>
+            <p id="closingCash" class="closing-value">€0.00</p>
             <p id="closingCashFormula" class="subtitle"></p>
           </article>
 
           <article class="closing-card">
-            <p class="closing-label">Contanti rilevati</p>
-            <p id="actualCash" class="closing-value">0,00€</p>
+            <p class="closing-label">Cash counted</p>
+            <p id="actualCash" class="closing-value">€0.00</p>
             <p id="actualCashFormula" class="subtitle"></p>
           </article>
 
           <article class="closing-card">
-            <p class="closing-label">Differenza</p>
-            <p id="cashDifference" class="closing-value">0,00€</p>
+            <p class="closing-label">Difference</p>
+            <p id="cashDifference" class="closing-value">€0.00</p>
             <p id="cashDifferenceFormula" class="subtitle"></p>
           </article>
         </div>

@@ -139,6 +139,20 @@ h1 {
   padding: 12px;
 }
 
+.closing-total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  background: var(--primary-soft);
+}
+
+.closing-total-card .closing-value {
+  margin: 0;
+  text-align: right;
+}
+
 .closing-label {
   margin: 0;
   color: var(--muted);
@@ -164,6 +178,17 @@ h1 {
   border-radius: 8px;
   padding: 8px 10px;
   font: inherit;
+}
+
+.closing-input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.closing-product-input {
+  flex: 1;
+  min-width: 0;
 }
 
 .closing-input:focus {
@@ -603,5 +628,295 @@ th {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+.counter-page {
+  width: min(1120px, 96vw);
+  margin: 12px auto 24px;
+  gap: 12px;
+}
+
+.counter-page .hero,
+.counter-page .panel {
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.counter-page .eyebrow {
+  font-size: 1.45rem;
+}
+
+.counter-page .quick-links {
+  gap: 8px;
+}
+
+.counter-page .quick-links .btn {
+  width: auto;
+  min-height: 38px;
+  padding: 8px 11px;
+}
+
+.counter-page .quick-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.counter-page .quick-links-danger {
+  margin-left: 0;
+}
+
+.counter-page .toolbar {
+  margin-bottom: 8px;
+}
+
+.counter-page .toolbar-actions .btn {
+  width: auto;
+  min-height: 38px;
+  padding: 8px 12px;
+}
+
+.counter-page .prices-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.counter-page .price-field {
+  gap: 5px;
+}
+
+.counter-page .price-input {
+  min-height: 42px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.fuel-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.fuel-legend-title {
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.bulk-copy {
+  margin-bottom: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #e6edf2;
+  border-bottom: 1px solid #e6edf2;
+}
+
+.bulk-copy summary {
+  color: #33424f;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bulk-copy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.bulk-copy-group {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.split-header-actions {
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.fuel-copy {
+  min-height: 30px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+}
+
+.counter-page .split-header-actions .fuel-copy {
+  width: auto;
+}
+
+.pump-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 8px;
+}
+
+.pump-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #e6edf2;
+  border-radius: 12px;
+  background: #fbfcfd;
+}
+
+.pump-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pump-card-identification,
+.pump-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.pump-card-identification {
+  min-width: 0;
+}
+
+.pump-name {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pump-liter-summary {
+  color: var(--muted);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.pump-liter-summary .liters {
+  color: #084b51;
+  font-size: 1rem;
+}
+
+.pump-card-meta {
+  flex-shrink: 0;
+}
+
+.pump-card-meta .note {
+  font-size: 0.76rem;
+}
+
+.pump-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.counter-field {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.counter-page .counter-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 7px 8px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.pump-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.pump-card-actions .btn {
+  flex: 1;
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: 0.76rem;
+}
+
+.counter-page .summary-table .money {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .counter-page {
+    width: calc(100% - 16px);
+    margin: 8px auto 16px;
+    gap: 8px;
+  }
+
+  .counter-page .hero,
+  .counter-page .panel {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .counter-page .eyebrow {
+    font-size: 1.2rem;
+  }
+
+  .counter-page .quick-links {
+    gap: 6px;
+  }
+
+  .counter-page .quick-links .btn {
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 0.8rem;
+  }
+
+  .counter-page .toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .counter-page .toolbar h2 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .counter-page .toolbar-actions {
+    width: auto;
+  }
+
+  .counter-page .toolbar-actions .btn {
+    min-height: 36px;
+    padding: 7px 9px;
+    font-size: 0.8rem;
+  }
+
+  .counter-page .prices-grid {
+    gap: 6px;
+  }
+
+  .counter-page .price-field {
+    gap: 4px;
+    font-size: 0.78rem;
+  }
+
+  .counter-page .price-input {
+    padding: 7px 5px;
+  }
+
+  .pump-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .pump-card {
+    gap: 6px;
+    padding: 8px;
   }
 }

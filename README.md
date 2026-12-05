@@ -64,7 +64,9 @@ https://[username].github.io/totalizzatori-counter/
 
 ### 3. **Chiusura Giornata** (`chiusura.html`)
 
-- Importa automaticamente litri e importi totali dalla pagina totalizzatori
+- Importa automaticamente litri, prezzo e importo per ciascun carburante
+- Permette di modificare litri e prezzo; importi e totale giornata si aggiornano automaticamente
+- Mostra il totale giornata senza sommare i litri dei diversi carburanti
 - Tabella metodi di pagamento (Indoor/Outdoor):
   - Carte di credito
   - Conto locale
@@ -92,9 +94,10 @@ https://[username].github.io/totalizzatori-counter/
 Tutti i dati sono salvati nel browser tramite `localStorage`:
 
 - **PRICE_STORAGE_KEY**: Prezzi al litro (SSP, Gasolio, GPL)
-- **DAILY_TOTALS_KEY**: Totalizzatori della giornata (litri e importi per tipo carburante)
+- **DAILY_TOTALS_KEY**: Totalizzatori della giornata (litri, prezzi e importi per carburante e totale giornata)
 - **CLOSING_PAYMENTS_KEY**: Metodi di pagamento (carte, conto locale)
 - **CLOSING_EXTRA_KEY**: Campi extra di chiusura (BNA, contanti, monete)
+- **CLOSING_PRODUCT_TOTALS_KEY**: Valori modificabili per carburante nella chiusura
 - **CALCULATOR_STORAGE_KEY**: Voci della calcolatrice
 
 ### Backup/Ripristino:

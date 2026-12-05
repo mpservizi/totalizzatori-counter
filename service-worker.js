@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v3";
 const CACHE_NAME = `totalizzatori-${CACHE_VERSION}`;
 
 const FILES_TO_CACHE = [

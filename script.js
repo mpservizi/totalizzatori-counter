@@ -3,6 +3,7 @@ const STORAGE_KEY = "totalizzatori-counter-data-v1";
 const PRICE_STORAGE_KEY = "totalizzatori-counter-prices-v1";
 const DAILY_TOTALS_KEY = "totalizzatori-daily-totals-v1";
 const FUELS = ["SSP", "Gasolio", "GPL"];
+const FUEL_LABELS = { SSP: "Petrol", Gasolio: "Diesel", GPL: "LPG" };
 
 const pumps = [
   { id: "ssp-1", name: "1", fuel: "SSP" },
@@ -15,11 +16,27 @@ const pumps = [
   { id: "gpl-2", name: "8", fuel: "GPL" },
 ];
 
+const TEST_DATA = {
+  prices: {
+    SSP: "1.859",
+    Gasolio: "1.739",
+    GPL: "0.759",
+  },
+  counters: {
+    "ssp-1": { before: "1234567", after: "1234789" },
+    "ssp-2": { before: "2345678", after: "2345901" },
+    "gasolio-1": { before: "3456000", after: "3456789" },
+    "gasolio-2": { before: "4567000", after: "4567450" },
+    "gasolio-3": { before: "5678000", after: "5678123" },
+    "gasolio-4": { before: "6789000", after: "6789567" },
+    "gpl-1": { before: "1230000", after: "1230456" },
+    "gpl-2": { before: "2340000", after: "2340789" },
+  },
+};
+
 const dom = {
-  beforeBody: document.querySelector("#pumpsBeforeBody"),
-  afterBody: document.querySelector("#pumpsAfterBody"),
-  beforeTemplate: document.querySelector("#pumpBeforeRowTemplate"),
-  afterTemplate: document.querySelector("#pumpAfterRowTemplate"),
+  pumpGrid: document.querySelector("#pumpCards"),
+  pumpTemplate: document.querySelector("#pumpCardTemplate"),
   copyByFuelBefore: document.querySelector("#copyByFuelBefore"),
   copyByFuelAfter: document.querySelector("#copyByFuelAfter"),
   summaryGrid: document.querySelector("#summaryGrid"),
@@ -30,6 +47,7 @@ const dom = {
   },
   saveButton: document.querySelector("#saveButton"),
   resetButton: document.querySelector("#resetButton"),
+  fakeDataButton: document.querySelector("#fakeDataButton"),
 };
 
 let state = loadSavedState();
@@ -43,15 +61,27 @@ renderSummary();
 dom.saveButton.addEventListener("click", () => {
   saveState(state);
   savePrices(prices);
-  dom.saveButton.textContent = "Salvato";
+  dom.saveButton.textContent = "Saved";
   setTimeout(() => {
-    dom.saveButton.textContent = "Salva dati";
+    dom.saveButton.textContent = "Save";
   }, 900);
 });
 
 dom.resetButton.addEventListener("click", () => {
+  if (!window.confirm("Clear all counters and prices?")) return;
   state = createInitialState();
   prices = createInitialPrices();
+  persistAndRender();
+});
+
+dom.fakeDataButton.addEventListener("click", () => {
+  if (!window.confirm("Replace current counters and prices with demo values?")) {
+    return;
+  }
+  state = Object.fromEntries(
+    pumps.map((pump) => [pump.id, { ...TEST_DATA.counters[pump.id] }]),
+  );
+  prices = { ...TEST_DATA.prices };
   persistAndRender();
 });
 
@@ -145,7 +175,7 @@ function setupPriceInputs() {
 function renderPriceInputs() {
   for (const [fuel, input] of Object.entries(dom.priceInputs)) {
     if (!input) continue;
-    input.value = prices[fuel] ?? "";
+    input.value = sanitizePrice(prices[fuel] ?? "");
   }
 }
 
@@ -157,18 +187,20 @@ function renderFuelCopyButtons() {
 function renderFuelCopySection(container, fromField, toField) {
   if (!container) return;
 
-  const directionLabel = `${capitalizeField(fromField)} -> ${capitalizeField(toField)}`;
+  const directionLabel = `${capitalizeField(fromField)} to ${capitalizeField(toField)}`;
   container.innerHTML = FUELS.map((fuel) => {
     return `
       <button
-        class="btn btn-outline btn-mini"
+        class="btn btn-outline btn-mini fuel-copy"
         type="button"
         data-action="copy-fuel"
         data-fuel="${fuel}"
         data-from="${fromField}"
         data-to="${toField}"
+        aria-label="${fuel}: ${directionLabel}"
+        title="${fuel}: ${directionLabel}"
       >
-        ${fuel}: ${directionLabel}
+        ${fuel}
       </button>
     `;
   }).join("");
@@ -185,70 +217,42 @@ function renderFuelCopySection(container, fromField, toField) {
 }
 
 function capitalizeField(field) {
-  return field === "before" ? "Prima" : "Dopo";
+  return field === "before" ? "Start" : "End";
 }
 
 function renderPumpTables() {
-  dom.beforeBody.innerHTML = "";
-  dom.afterBody.innerHTML = "";
+  dom.pumpGrid.innerHTML = "";
 
   for (const pump of pumps) {
-    const beforeRow = buildBeforeRow(pump);
-    const afterRow = buildAfterRow(pump);
-    dom.beforeBody.appendChild(beforeRow);
-    dom.afterBody.appendChild(afterRow);
+    const card = dom.pumpTemplate.content.firstElementChild.cloneNode(true);
+    card.dataset.pumpId = pump.id;
+    card.querySelector(".pump-name").textContent = `P${pump.name}`;
+
+    const badge = card.querySelector(".fuel-type");
+    badge.textContent = FUEL_LABELS[pump.fuel];
+    badge.classList.add(pump.fuel.toLowerCase());
+
+    for (const field of ["before", "after"]) {
+      const input = card.querySelector(`.${field}`);
+      input.value = state[pump.id]?.[field] ?? "";
+      input.addEventListener("input", (event) => {
+        handleInput(pump.id, field, event.target.value);
+      });
+    }
+
+    card.querySelector(".copy-before-to-after").addEventListener("click", () => {
+      copyPumpCounter(pump.id, "before", "after");
+    });
+    card.querySelector(".copy-after-to-before").addEventListener("click", () => {
+      copyPumpCounter(pump.id, "after", "before");
+    });
+
+    updateResultCell(
+      card,
+      calculateLiters(state[pump.id]?.before, state[pump.id]?.after),
+    );
+    dom.pumpGrid.appendChild(card);
   }
-}
-
-function buildBeforeRow(pump) {
-  const row = dom.beforeTemplate.content.firstElementChild.cloneNode(true);
-  row.dataset.pumpId = pump.id;
-
-  row.querySelector(".pump-name").textContent = pump.name;
-
-  const badge = row.querySelector(".fuel-type");
-  badge.textContent = pump.fuel;
-  badge.classList.add(pump.fuel.toLowerCase());
-
-  const beforeInput = row.querySelector(".before");
-  beforeInput.value = state[pump.id]?.before ?? "";
-  beforeInput.addEventListener("input", (event) => {
-    handleInput(pump.id, "before", event.target.value);
-  });
-
-  const copyButton = row.querySelector(".copy-before-to-after");
-  copyButton.addEventListener("click", () => {
-    copyPumpCounter(pump.id, "before", "after");
-  });
-
-  return row;
-}
-
-function buildAfterRow(pump) {
-  const row = dom.afterTemplate.content.firstElementChild.cloneNode(true);
-  row.dataset.pumpId = pump.id;
-
-  row.querySelector(".pump-name").textContent = pump.name;
-
-  const badge = row.querySelector(".fuel-type");
-  badge.textContent = pump.fuel;
-  badge.classList.add(pump.fuel.toLowerCase());
-
-  const afterInput = row.querySelector(".after");
-  afterInput.value = state[pump.id]?.after ?? "";
-  afterInput.addEventListener("input", (event) => {
-    handleInput(pump.id, "after", event.target.value);
-  });
-
-  const copyButton = row.querySelector(".copy-after-to-before");
-  copyButton.addEventListener("click", () => {
-    copyPumpCounter(pump.id, "after", "before");
-  });
-
-  const result = calculateLiters(state[pump.id]?.before, state[pump.id]?.after);
-  updateResultCell(row, result);
-
-  return row;
 }
 
 function copyPumpCounter(pumpId, fromField, toField) {
@@ -274,20 +278,18 @@ function handleInput(pumpId, field, rawValue) {
   const cleanValue = sanitizeCounter(rawValue);
   state[pumpId][field] = cleanValue;
 
-  const body = field === "before" ? dom.beforeBody : dom.afterBody;
-  const row = body.querySelector(`tr[data-pump-id="${pumpId}"]`);
-  if (!row) return;
+  const card = dom.pumpGrid.querySelector(
+    `[data-pump-id="${pumpId}"]`,
+  );
+  if (!card) return;
 
-  const input = row.querySelector(`.${field}`);
+  const input = card.querySelector(`.${field}`);
   if (input.value !== cleanValue) {
     input.value = cleanValue;
   }
 
   const result = calculateLiters(state[pumpId].before, state[pumpId].after);
-  const afterRow = dom.afterBody.querySelector(`tr[data-pump-id="${pumpId}"]`);
-  if (afterRow) {
-    updateResultCell(afterRow, result);
-  }
+  updateResultCell(card, result);
 
   saveState(state);
   renderSummary();
@@ -314,11 +316,11 @@ function calculateLiters(beforeRaw, afterRaw) {
   const after = Number.parseInt(afterRaw, 10);
 
   if (Number.isNaN(before) || Number.isNaN(after)) {
-    return { liters: 0, note: "Valori non validi", noteClass: "error" };
+    return { liters: 0, note: "Invalid", noteClass: "error" };
   }
 
   if (before > 9_999_999 || after > 9_999_999) {
-    return { liters: 0, note: "Max 7 cifre", noteClass: "error" };
+    return { liters: 0, note: "Max 7 digits", noteClass: "error" };
   }
 
   if (after >= before) {
@@ -327,7 +329,7 @@ function calculateLiters(beforeRaw, afterRaw) {
 
   // If after is lower than before, assume one rollover of the 7-digit counter.
   const liters = MAX_COUNTER - before + after;
-  return { liters, note: "Error", noteClass: "rollover" };
+  return { liters, note: "Rollover", noteClass: "rollover" };
 }
 
 function sanitizePrice(value) {
@@ -344,7 +346,7 @@ function sanitizePrice(value) {
     .replace(/[.,]/g, "")
     .slice(0, 3);
 
-  return decimal ? `${whole},${decimal}` : `${whole},`;
+  return decimal ? `${whole}.${decimal}` : `${whole}.`;
 }
 
 function parsePrice(value) {
@@ -358,7 +360,7 @@ function updateResultCell(row, result) {
   const litersCell = row.querySelector(".liters");
   const noteCell = row.querySelector(".note");
 
-  litersCell.textContent = formatNumber(result.liters);
+  litersCell.textContent = String(result.liters);
   noteCell.textContent = result.note;
 
   noteCell.classList.remove("rollover", "error");
@@ -383,15 +385,17 @@ function renderSummary() {
   }
 
   for (const fuel of Object.keys(totals)) {
-    totals[fuel].amount = totals[fuel].liters * totals[fuel].price;
+    totals[fuel].amount = Math.round(
+      (totals[fuel].liters * totals[fuel].price + Number.EPSILON) * 100,
+    ) / 100;
   }
 
   const rows = Object.entries(totals)
     .map(([fuel, item]) => {
-      const formula = `${fuel} = ${formatNumber(item.liters)} (L) * ${formatUnitPriceFormula(item.price)} = ${formatAmountFormula(item.amount)}€`;
+      const formula = `${FUEL_LABELS[fuel]}: ${formatNumber(item.liters)} L × €${formatUnitPriceFormula(item.price)} = €${formatAmountFormula(item.amount)}`;
       return `
         <tr>
-          <td class="money" data-label="Formula" colspan="4">${formula}</td>
+          <td class="money" data-label="Summary" colspan="4">${formula}</td>
         </tr>
       `;
     })
@@ -402,11 +406,11 @@ function renderSummary() {
   const grandAmount =
     totals.SSP.amount + totals.Gasolio.amount + totals.GPL.amount;
 
-  saveDailyTotals({ grandLiters, grandAmount });
+  saveDailyTotals({ fuels: totals, grandLiters, grandAmount });
 
   const totalsRow = `
     <tr class="totals-row">
-      <td class="money" data-label="Totali" colspan="4">Totali = ${formatNumber(grandLiters)} (L) = ${formatAmountFormula(grandAmount)}€</td>
+      <td class="money" data-label="Total" colspan="4">${formatNumber(grandLiters)} L · €${formatAmountFormula(grandAmount)}</td>
     </tr>
   `;
 
@@ -415,7 +419,7 @@ function renderSummary() {
       <table class="summary-table responsive-table">
         <thead>
           <tr>
-            <th>Formula</th>
+            <th>Fuel · litres · amount</th>
           </tr>
         </thead>
         <tbody>
@@ -428,7 +432,7 @@ function renderSummary() {
 }
 
 function formatNumber(value) {
-  return new Intl.NumberFormat("it-IT").format(value || 0);
+  return new Intl.NumberFormat("en-GB").format(value || 0);
 }
 
 function formatUnitPriceFormula(value) {
@@ -438,7 +442,7 @@ function formatUnitPriceFormula(value) {
 
 function formatAmountFormula(value) {
   const numeric = Number(value || 0);
-  return numeric.toLocaleString("it-IT", {
+  return numeric.toLocaleString("en-GB", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });

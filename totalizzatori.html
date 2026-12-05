@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Totalizzatori - Gestione Contatori Offlaga</title>
+    <title>Pump counters</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,167 +16,160 @@
     <meta name="theme-color" content="#006d77" />
   </head>
   <body>
-    <main class="page-shell">
+    <main class="page-shell counter-page">
       <header class="hero">
-        <p class="eyebrow">Gestione Contatori Offlaga</p>
+        <p class="eyebrow">Pump counters</p>
       </header>
 
-      <section class="panel quick-links" aria-label="Navigazione">
+      <section class="panel quick-links" aria-label="Pages">
         <a class="btn btn-outline" href="index.html">Home</a>
-        <a class="btn btn-outline" href="chiusura.html">Calcoli di chiusura</a>
-        <a class="btn btn-outline" href="calcolatrice.html">Calcolatrice</a>
-        <button
-          id="resetButton"
-          class="btn btn-danger quick-links-danger"
-          type="button"
-        >
-          Azzera tutto
-        </button>
+        <a class="btn btn-outline" href="chiusura.html">Close</a>
+        <a class="btn btn-outline" href="calcolatrice.html">Calculator</a>
+        <div class="quick-link-actions">
+          <button
+            id="resetButton"
+            class="btn btn-danger quick-links-danger"
+            type="button"
+          >
+            Clear all
+          </button>
+          <button
+            id="fakeDataButton"
+            class="btn btn-outline"
+            type="button"
+            title="Load demo values"
+          >
+            Demo
+          </button>
+        </div>
       </section>
 
-      <section class="panel" aria-label="Prezzi prodotti">
-        <h2>Prezzi prodotti (€/L)</h2>
+      <section class="panel" aria-label="Fuel prices">
+        <h2>Price (€/L)</h2>
         <div class="prices-grid">
           <label class="price-field" for="price-ssp">
-            <span>SSP</span>
+            <span>Petrol</span>
             <input
               id="price-ssp"
               class="price-input"
               type="text"
               inputmode="decimal"
-              placeholder="Es. 1,859"
+              placeholder="1.859"
             />
           </label>
           <label class="price-field" for="price-gasolio">
-            <span>Gasolio</span>
+            <span>Diesel</span>
             <input
               id="price-gasolio"
               class="price-input"
               type="text"
               inputmode="decimal"
-              placeholder="Es. 1,739"
+              placeholder="1.739"
             />
           </label>
           <label class="price-field" for="price-gpl">
-            <span>GPL</span>
+            <span>LPG</span>
             <input
               id="price-gpl"
               class="price-input"
               type="text"
               inputmode="decimal"
-              placeholder="Es. 0,759"
+              placeholder="0.759"
             />
           </label>
         </div>
       </section>
 
-      <section class="panel" aria-label="Inserimento totalizzatori">
+      <section class="panel" aria-label="Pump counters">
         <div class="toolbar">
-          <h2>Totalizzatori</h2>
+          <h2>Pump counters</h2>
           <div class="toolbar-actions">
             <button id="saveButton" class="btn btn-primary" type="button">
-              Salva dati
+              Save
             </button>
           </div>
         </div>
 
-        <div class="split-block">
-          <div class="split-header">
-            <h3>Prima</h3>
-            <div class="split-header-actions" id="copyByFuelBefore"></div>
+        <details class="bulk-copy">
+          <summary>Copy by fuel</summary>
+          <div class="bulk-copy-grid">
+            <div class="bulk-copy-group">
+              <span>Start → End</span>
+              <div class="split-header-actions" id="copyByFuelBefore"></div>
+            </div>
+            <div class="bulk-copy-group">
+              <span>End → Start</span>
+              <div class="split-header-actions" id="copyByFuelAfter"></div>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table class="responsive-table">
-              <thead>
-                <tr>
-                  <th>Pompa</th>
-                  <th>Prodotto</th>
-                  <th>Contatore Prima</th>
-                  <th>Copia singola</th>
-                </tr>
-              </thead>
-              <tbody id="pumpsBeforeBody"></tbody>
-            </table>
-          </div>
-        </div>
+        </details>
 
-        <div class="split-block">
-          <div class="split-header">
-            <h3>Dopo</h3>
-            <div class="split-header-actions" id="copyByFuelAfter"></div>
-          </div>
-          <div class="table-wrap">
-            <table class="responsive-table">
-              <thead>
-                <tr>
-                  <th>Pompa</th>
-                  <th>Prodotto</th>
-                  <th>Contatore Dopo</th>
-                  <th>Copia singola</th>
-                  <th>Litri erogati</th>
-                  <th>Note</th>
-                </tr>
-              </thead>
-              <tbody id="pumpsAfterBody"></tbody>
-            </table>
-          </div>
-        </div>
+        <div class="pump-grid" id="pumpCards"></div>
       </section>
 
-      <section class="panel summary-panel" aria-label="Riepilogo giornaliero">
-        <h2>Riepilogo</h2>
+      <section class="panel summary-panel" aria-label="Daily summary">
+        <h2>Summary</h2>
         <div class="summary-grid" id="summaryGrid"></div>
       </section>
     </main>
 
-    <template id="pumpBeforeRowTemplate">
-      <tr>
-        <td class="pump-name" data-label="Pompa"></td>
-        <td data-label="Prodotto"><span class="badge fuel-type"></span></td>
-        <td data-label="Contatore Prima">
-          <input
-            class="counter-input before"
-            type="text"
-            inputmode="numeric"
-            maxlength="7"
-            placeholder="Es. 0123456"
-          />
-        </td>
-        <td data-label="Copia singola">
+    <template id="pumpCardTemplate">
+      <article class="pump-card">
+        <div class="pump-card-head">
+          <div class="pump-card-identification">
+            <span class="pump-name"></span>
+            <span class="pump-liter-summary">
+              - <strong class="liters">0</strong> (L)
+            </span>
+          </div>
+          <div class="pump-card-meta">
+            <span class="badge fuel-type"></span>
+            <span class="note">-</span>
+          </div>
+        </div>
+        <div class="pump-fields">
+          <label class="counter-field">
+            <span>Start</span>
+            <input
+              class="counter-input before"
+              type="text"
+              inputmode="numeric"
+              maxlength="7"
+              placeholder="0000000"
+              aria-label="Start counter"
+            />
+          </label>
+          <label class="counter-field">
+            <span>End</span>
+            <input
+              class="counter-input after"
+              type="text"
+              inputmode="numeric"
+              maxlength="7"
+              placeholder="0000000"
+              aria-label="End counter"
+            />
+          </label>
+        </div>
+        <div class="pump-card-actions">
           <button
             class="btn btn-outline btn-mini copy-before-to-after"
             type="button"
+            aria-label="Copy start to end"
+            title="Copy start to end"
           >
-            Prima -> Dopo
+            Start → End
           </button>
-        </td>
-      </tr>
-    </template>
-
-    <template id="pumpAfterRowTemplate">
-      <tr>
-        <td class="pump-name" data-label="Pompa"></td>
-        <td data-label="Prodotto"><span class="badge fuel-type"></span></td>
-        <td data-label="Contatore Dopo">
-          <input
-            class="counter-input after"
-            type="text"
-            inputmode="numeric"
-            maxlength="7"
-            placeholder="Es. 0123999"
-          />
-        </td>
-        <td data-label="Copia singola">
           <button
             class="btn btn-outline btn-mini copy-after-to-before"
             type="button"
+            aria-label="Copy end to start"
+            title="Copy end to start"
           >
-            Dopo -> Prima
+            End → Start
           </button>
-        </td>
-        <td class="liters" data-label="Litri erogati">0</td>
-        <td class="note" data-label="Note">-</td>
-      </tr>
+        </div>
+      </article>
     </template>
 
     <script src="script.js"></script>

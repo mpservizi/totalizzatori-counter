@@ -63,7 +63,7 @@ function renderRows() {
   dom.rows.innerHTML = "";
 
   if (entries.length === 0) {
-    dom.rows.innerHTML = '<p class="subtitle">Nessuna voce inserita.</p>';
+    dom.rows.innerHTML = '<p class="subtitle">No amounts</p>';
     return;
   }
 
@@ -71,8 +71,8 @@ function renderRows() {
     const row = document.createElement("div");
     row.className = "calculator-list-item";
     row.innerHTML = `
-      <span class="calculator-list-value">${escapeHtml(entry)}€</span>
-      <button class="btn btn-outline icon-btn" type="button" aria-label="Rimuovi voce">X</button>
+      <span class="calculator-list-value">€${escapeHtml(formatAmount(parseAmountInput(entry)))}</span>
+      <button class="btn btn-outline icon-btn" type="button" aria-label="Remove amount">×</button>
     `;
 
     const removeButton = row.querySelector(".icon-btn");
@@ -93,7 +93,7 @@ function renderTotal() {
     0,
   );
 
-  dom.total.textContent = `${formatAmount(total)}€`;
+  dom.total.textContent = `€${formatAmount(total)}`;
 }
 
 function sanitizeMoneyInput(value) {
@@ -112,7 +112,7 @@ function sanitizeMoneyInput(value) {
     .replace(/[.,]/g, "")
     .slice(0, 2);
 
-  const formatted = decimal ? `${whole},${decimal}` : `${whole},`;
+  const formatted = decimal ? `${whole}.${decimal}` : `${whole}.`;
   return hasNegativeSign ? `-${formatted}` : formatted;
 }
 
@@ -124,7 +124,10 @@ function parseAmountInput(value) {
 }
 
 function formatAmount(value) {
-  return Number(value || 0).toFixed(2);
+  return Number(value || 0).toLocaleString("en-GB", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 }
 
 function escapeHtml(value) {
