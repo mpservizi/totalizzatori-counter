@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#006d77" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>Accesso - Offlaga</title>
+    <title>Login</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,8 +21,8 @@
   <body>
     <main class="page-shell login-shell">
       <header class="hero">
-        <p class="eyebrow">Offlaga</p>
-        <h1>Accedi ai totalizzatori</h1>
+        <p class="eyebrow">Offlaga Pump</p>
+        <h1>Counter management</h1>
       </header>
 
       <form class="panel login-panel" id="loginForm">
@@ -39,16 +39,18 @@
           />
         </label>
         <p class="login-error" id="loginError" role="alert" hidden>
-          Password non valida. Riprova.
+          Wrong Password!
         </p>
         <button class="btn btn-primary login-submit" type="submit">
-          Accedi
+          Login
         </button>
       </form>
     </main>
     <script>
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .catch(console.error);
       }
     </script>
   </body>
