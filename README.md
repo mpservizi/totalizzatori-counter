@@ -9,6 +9,8 @@ Applicazione web mobile-first per la gestione dei contatori carburante e la chiu
 - **Chiusura Giornata**: Riconciliazione cassa con metodi di pagamento (carte, conto locale, BNA, contanti)
 - **Calcolatrice**: Sommatore di voci libere per riepiloghi e correzioni
 - **Offline-First**: Funziona completamente senza internet dopo il primo caricamento
+- **Login semplice**: Accesso con password salvato sul dispositivo
+- **Logout**: Pulsante per terminare l'accesso e tornare alla schermata di login
 - **Responsive**: Design mobile-friendly per l'uso da smartphone in stazione
 - **Persistenza Dati**: Tutti i dati salvati automaticamente in localStorage
 
@@ -43,16 +45,16 @@ https://[username].github.io/totalizzatori-counter/
 
 ### Installa come app (da telefono):
 
-1. Apri l'app nel browser
+1. Apri l'app nel browser e accedi con la password
 2. Menu browser → "Aggiungi a schermo iniziale"
-3. L'app apparirà come icona sul telefono, accessibile come app nativa
+3. L'app si apre a schermo intero dall'icona, senza barra degli indirizzi
 
 ## 📋 Pagine e Funzionalità
 
-### 1. **Menu Principale** (`index.html`)
+### 1. **Accesso** (`index.html`)
 
-- Navigazione centralizzata verso tutte le sezioni
-- Card di accesso rapido
+- Richiede la password prima di aprire i totalizzatori
+- L'accesso viene ricordato sul dispositivo
 
 ### 2. **Totalizzatori** (`totalizzatori.html`)
 
@@ -169,7 +171,7 @@ L'app è configurata come Progressive Web App:
 
 - **Nome**: Gestione Contatori Offlaga
 - **Short Name**: Contatori
-- **Display**: Standalone (modalità fullscreen)
+- **Display**: Fullscreen (senza barra degli indirizzi)
 - **Theme Color**: Teal (#006d77)
 - **Icon**: favicon.svg
 
@@ -178,7 +180,7 @@ L'app è configurata come Progressive Web App:
 - ✅ Nessun dato inviato a server (tutto locale nel browser)
 - ✅ Nessun tracking o cookie di terze parti
 - ✅ Dati residenti solo nel dispositivo (localStorage)
-- ✅ Niente password, autenticazione o login
+- ⚠️ La password è verificata nel frontend e non offre protezione reale: è visibile nel codice scaricato dal browser. Per proteggere i dati serve un'autenticazione lato server.
 
 ## 📝 Note Operative
 

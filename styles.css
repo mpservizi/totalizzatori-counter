@@ -87,6 +87,44 @@ h1 {
   animation: rise 500ms ease-out;
 }
 
+.auth-required body {
+  visibility: hidden;
+}
+
+.login-shell {
+  width: min(440px, 92vw);
+  min-height: calc(100vh - 64px);
+  align-content: center;
+}
+
+.login-shell .hero {
+  text-align: center;
+}
+
+.login-shell h1 {
+  margin-bottom: 0;
+}
+
+.login-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.login-panel .price-input {
+  min-height: 52px;
+  font-size: 1.1rem;
+}
+
+.login-error {
+  margin: 0;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.login-submit {
+  min-height: 48px;
+}
+
 .quick-links {
   display: flex;
   gap: 10px;

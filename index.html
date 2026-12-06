@@ -1,9 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily tools</title>
+    <meta name="theme-color" content="#006d77" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Accesso - Offlaga</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,34 +16,39 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#006d77" />
+    <script src="auth.js"></script>
   </head>
   <body>
-    <main class="page-shell">
+    <main class="page-shell login-shell">
       <header class="hero">
         <p class="eyebrow">Offlaga</p>
-        <h1>Daily tools</h1>
+        <h1>Accedi ai totalizzatori</h1>
       </header>
 
-      <section class="panel landing-grid" aria-label="Pages">
-        <a class="landing-card" href="totalizzatori.html">
-          <h2>Pump counters</h2>
-        </a>
-
-        <a class="landing-card" href="chiusura.html">
-          <h2>Daily close</h2>
-        </a>
-
-        <a class="landing-card" href="calcolatrice.html">
-          <h2>Calculator</h2>
-        </a>
-      </section>
+      <form class="panel login-panel" id="loginForm">
+        <label class="price-field" for="passwordInput">
+          <span>Password</span>
+          <input
+            class="price-input"
+            id="passwordInput"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            autofocus
+          />
+        </label>
+        <p class="login-error" id="loginError" role="alert" hidden>
+          Password non valida. Riprova.
+        </p>
+        <button class="btn btn-primary login-submit" type="submit">
+          Accedi
+        </button>
+      </form>
     </main>
     <script>
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker
-          .register("/service-worker.js")
-          .catch(console.error);
+        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
       }
     </script>
   </body>

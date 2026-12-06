@@ -1,24 +1,28 @@
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v5";
 const CACHE_NAME = `totalizzatori-${CACHE_VERSION}`;
+const APP_ROOT = new URL("./", self.registration.scope);
 
 const FILES_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/totalizzatori.html",
-  "/chiusura.html",
-  "/calcolatrice.html",
-  "/script.js",
-  "/chiusura.js",
-  "/calcolatrice.js",
-  "/styles.css",
-  "/favicon.svg",
-  "/manifest.json",
+  "./",
+  "./index.html",
+  "./totalizzatori.html",
+  "./chiusura.html",
+  "./calcolatrice.html",
+  "./auth.js",
+  "./script.js",
+  "./chiusura.js",
+  "./calcolatrice.js",
+  "./styles.css",
+  "./favicon.svg",
+  "./manifest.json",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
+      return cache.addAll(
+        FILES_TO_CACHE.map((file) => new URL(file, APP_ROOT).toString()),
+      );
     }),
   );
   self.skipWaiting();
