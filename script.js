@@ -23,14 +23,14 @@ const TEST_DATA = {
     GPL: "0.759",
   },
   counters: {
-    "ssp-1": { before: "1234567", after: "1234789" },
-    "ssp-2": { before: "2345678", after: "2345901" },
-    "gasolio-1": { before: "3456000", after: "3456789" },
+    "ssp-1": { before: "1234260", after: "1234760" },
+    "ssp-2": { before: "2345600", after: "2345900" },
+    "gasolio-1": { before: "3456000", after: "3456780" },
     "gasolio-2": { before: "4567000", after: "4567450" },
-    "gasolio-3": { before: "5678000", after: "5678123" },
-    "gasolio-4": { before: "6789000", after: "6789567" },
-    "gpl-1": { before: "1230000", after: "1230456" },
-    "gpl-2": { before: "2340000", after: "2340789" },
+    "gasolio-3": { before: "5678000", after: "5678110" },
+    "gasolio-4": { before: "6789000", after: "6789660" },
+    "gpl-1": { before: "1230000", after: "1230450" },
+    "gpl-2": { before: "2340000", after: "2340750" },
   },
 };
 
@@ -75,7 +75,9 @@ dom.resetButton.addEventListener("click", () => {
 });
 
 dom.fakeDataButton.addEventListener("click", () => {
-  if (!window.confirm("Replace current counters and prices with demo values?")) {
+  if (
+    !window.confirm("Replace current counters and prices with demo values?")
+  ) {
     return;
   }
   state = Object.fromEntries(
@@ -240,12 +242,16 @@ function renderPumpTables() {
       });
     }
 
-    card.querySelector(".copy-before-to-after").addEventListener("click", () => {
-      copyPumpCounter(pump.id, "before", "after");
-    });
-    card.querySelector(".copy-after-to-before").addEventListener("click", () => {
-      copyPumpCounter(pump.id, "after", "before");
-    });
+    card
+      .querySelector(".copy-before-to-after")
+      .addEventListener("click", () => {
+        copyPumpCounter(pump.id, "before", "after");
+      });
+    card
+      .querySelector(".copy-after-to-before")
+      .addEventListener("click", () => {
+        copyPumpCounter(pump.id, "after", "before");
+      });
 
     updateResultCell(
       card,
@@ -278,9 +284,7 @@ function handleInput(pumpId, field, rawValue) {
   const cleanValue = sanitizeCounter(rawValue);
   state[pumpId][field] = cleanValue;
 
-  const card = dom.pumpGrid.querySelector(
-    `[data-pump-id="${pumpId}"]`,
-  );
+  const card = dom.pumpGrid.querySelector(`[data-pump-id="${pumpId}"]`);
   if (!card) return;
 
   const input = card.querySelector(`.${field}`);
@@ -309,7 +313,7 @@ function handlePriceInput(fuel, rawValue) {
 
 function calculateLiters(beforeRaw, afterRaw) {
   if (!beforeRaw || !afterRaw) {
-    return { liters: 0, note: "-", noteClass: "" };
+    return { liters: 0, note: "", noteClass: "" };
   }
 
   const before = Number.parseInt(beforeRaw, 10);
@@ -324,7 +328,7 @@ function calculateLiters(beforeRaw, afterRaw) {
   }
 
   if (after >= before) {
-    return { liters: after - before, note: "OK", noteClass: "" };
+    return { liters: after - before, note: "", noteClass: "" };
   }
 
   // If after is lower than before, assume one rollover of the 7-digit counter.
@@ -385,9 +389,10 @@ function renderSummary() {
   }
 
   for (const fuel of Object.keys(totals)) {
-    totals[fuel].amount = Math.round(
-      (totals[fuel].liters * totals[fuel].price + Number.EPSILON) * 100,
-    ) / 100;
+    totals[fuel].amount =
+      Math.round(
+        (totals[fuel].liters * totals[fuel].price + Number.EPSILON) * 100,
+      ) / 100;
   }
 
   const rows = Object.entries(totals)

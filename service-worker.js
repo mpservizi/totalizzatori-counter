@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v5";
+const CACHE_VERSION = "v7";
 const CACHE_NAME = `totalizzatori-${CACHE_VERSION}`;
 const APP_ROOT = new URL("./", self.registration.scope);
 
