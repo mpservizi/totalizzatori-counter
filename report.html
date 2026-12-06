@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#006d77" />
+    <script src="auth.js"></script>
+  </head>
+  <body>
+    <main class="report-page">
+      <header class="panel report-header">
+        <div>
+          <h1>Daily report</h1>
+          <p id="reportTimestamp" class="report-timestamp"></p>
+        </div>
+        <nav class="report-actions" aria-label="Report actions">
+          <a class="btn btn-outline" href="chiusura.html">Daily Close</a>
+          <button id="printReport" class="btn btn-primary" type="button">
+            Print
+          </button>
+          <button class="btn btn-outline" type="button" data-logout>
+            Logout
+          </button>
+        </nav>
+      </header>
+
+      <section class="report-kpis" aria-label="Daily totals">
+        <article class="report-kpi">
+          <p>Fuel total</p>
+          <strong id="reportFuelKpi">€0.00</strong>
+        </article>
+        <article class="report-kpi">
+          <p>Digital payments</p>
+          <strong id="reportDigitalKpi">€0.00</strong>
+        </article>
+        <article class="report-kpi">
+          <p>Cash payments</p>
+          <strong id="reportCashKpi">€0.00</strong>
+        </article>
+        <article class="report-kpi">
+          <p>Daily cash total</p>
+          <strong id="reportDailyCashKpi">€0.00</strong>
+        </article>
+      </section>
+
+      <div class="report-details-grid">
+        <section class="panel report-panel" aria-label="Fuel totals">
+          <h2>Fuels</h2>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Fuel</th>
+                  <th class="numeric">Litres</th>
+                  <th class="numeric">€/L</th>
+                  <th class="numeric">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="reportFuelRows"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">Total fuels</td>
+                  <td id="reportFuelTotal" class="numeric">€0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel report-panel" aria-label="Digital payments">
+          <h2>Digital payments</h2>
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th class="numeric">Inside</th>
+                  <th class="numeric">Outside</th>
+                  <th class="numeric">Total</th>
+                </tr>
+              </thead>
+              <tbody id="reportDigitalRows"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">Digital total</td>
+                  <td id="reportDigitalTotal" class="numeric">€0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel report-panel" aria-label="Cash payments">
+          <h2>Cash payments</h2>
+          <div class="report-cash-metrics">
+            <div class="report-metric">
+              <span>Opt 1</span>
+              <strong id="reportOpt1">€0.00</strong>
+            </div>
+            <div class="report-metric">
+              <span>Opt 2</span>
+              <strong id="reportOpt2">€0.00</strong>
+            </div>
+            <div class="report-metric">
+              <span>Operator 1</span>
+              <strong id="reportOperator1">€0.00</strong>
+            </div>
+            <div class="report-metric">
+              <span>Operator 2</span>
+              <strong id="reportOperator2">€0.00</strong>
+            </div>
+            <div class="report-metric">
+              <span>Coins in</span>
+              <strong id="reportCoinsIn">€0.00</strong>
+            </div>
+            <div class="report-metric">
+              <span>Coins out</span>
+              <strong id="reportCoinsOut">€0.00</strong>
+            </div>
+          </div>
+          <div class="report-panel-total">
+            <span>Cash payments total</span>
+            <strong id="reportCashTotal">€0.00</strong>
+          </div>
+        </section>
+      </div>
+
+      <div class="report-secondary-grid">
+        <section class="panel report-panel" aria-label="Payments while closed">
+          <h2>Payments while closed</h2>
+          <div class="report-bna-grid">
+            <div class="report-metric">
+              <span>BNA 1</span>
+              <strong id="reportBna1">€0.00</strong>
+            </div>
+            <div class="report-metric">
+              <span>BNA 2</span>
+              <strong id="reportBna2">€0.00</strong>
+            </div>
+          </div>
+          <div class="report-panel-total">
+            <span>BNA total</span>
+            <strong id="reportBnaTotal">€0.00</strong>
+          </div>
+          <p id="reportDailyCashFormula" class="report-formula"></p>
+        </section>
+
+        <section class="panel report-panel report-control-panel" aria-label="Payment control">
+          <h2>Payment control</h2>
+          <div class="report-control-line">
+            <div>
+              <p class="report-control-label">Total fuels - digital payments - cash payments</p>
+              <p id="reportControlFormula" class="report-formula"></p>
+            </div>
+            <strong id="reportControlAmount" class="report-control-value">€0.00</strong>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="report.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .catch(console.error);
+      }
+    </script>
+  </body>
+</html>

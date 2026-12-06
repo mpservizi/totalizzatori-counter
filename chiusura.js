@@ -20,16 +20,25 @@ const PUMP_FUELS = [
 const dom = {
   fuelRows: Array.from(document.querySelectorAll("[data-fuel-row]")),
   amount: document.querySelector("#closingAmount"),
-  bnaInput: document.querySelector("#bnaInput"),
-  operatorCashInput: document.querySelector("#operatorCashInput"),
+  selfServiceOpt1Input: document.querySelector("#selfServiceOpt1Input"),
+  selfServiceOpt2Input: document.querySelector("#selfServiceOpt2Input"),
+  operatorCash1Input: document.querySelector("#operatorCash1Input"),
+  operatorCash2Input: document.querySelector("#operatorCash2Input"),
   coinGivenInput: document.querySelector("#coinGivenInput"),
   coinReceivedInput: document.querySelector("#coinReceivedInput"),
-  cash: document.querySelector("#closingCash"),
-  cashFormula: document.querySelector("#closingCashFormula"),
-  actualCash: document.querySelector("#actualCash"),
-  actualCashFormula: document.querySelector("#actualCashFormula"),
-  cashDifference: document.querySelector("#cashDifference"),
-  cashDifferenceFormula: document.querySelector("#cashDifferenceFormula"),
+  bna1Input: document.querySelector("#bna1Input"),
+  bna2Input: document.querySelector("#bna2Input"),
+  digitalPaymentsTotal: document.querySelector("#digitalPaymentsTotal"),
+  cashPaymentsTotal: document.querySelector("#cashPaymentsTotal"),
+  cashPaymentsFormula: document.querySelector("#cashPaymentsFormula"),
+  bnaTotal: document.querySelector("#bnaTotal"),
+  bnaFormula: document.querySelector("#bnaFormula"),
+  dailyCashTotal: document.querySelector("#dailyCashTotal"),
+  dailyCashTotalFormula: document.querySelector("#dailyCashTotalFormula"),
+  paymentReconciliation: document.querySelector("#paymentReconciliation"),
+  paymentReconciliationFormula: document.querySelector(
+    "#paymentReconciliationFormula",
+  ),
   paymentRows: Array.from(document.querySelectorAll("[data-payment-row]")),
 };
 
@@ -285,10 +294,14 @@ function setupPaymentsTable() {
 function setupExtraFields() {
   const extra = loadExtraState();
   const extraInputs = [
-    [dom.bnaInput, "bna"],
-    [dom.operatorCashInput, "operatorCash"],
+    [dom.selfServiceOpt1Input, "selfServiceOpt1"],
+    [dom.selfServiceOpt2Input, "selfServiceOpt2"],
+    [dom.operatorCash1Input, "operatorCash1"],
+    [dom.operatorCash2Input, "operatorCash2"],
     [dom.coinGivenInput, "coinGiven"],
     [dom.coinReceivedInput, "coinReceived"],
+    [dom.bna1Input, "bna1"],
+    [dom.bna2Input, "bna2"],
   ];
 
   for (const [input, key] of extraInputs) {
@@ -298,14 +311,20 @@ function setupExtraFields() {
     input.addEventListener("input", () => {
       input.value = sanitizeMoneyInput(input.value);
       saveExtraState({
-        bna: dom.bnaInput?.value ?? "",
-        operatorCash: dom.operatorCashInput?.value ?? "",
+        selfServiceOpt1: dom.selfServiceOpt1Input?.value ?? "",
+        selfServiceOpt2: dom.selfServiceOpt2Input?.value ?? "",
+        operatorCash1: dom.operatorCash1Input?.value ?? "",
+        operatorCash2: dom.operatorCash2Input?.value ?? "",
         coinGiven: dom.coinGivenInput?.value ?? "",
         coinReceived: dom.coinReceivedInput?.value ?? "",
+        bna1: dom.bna1Input?.value ?? "",
+        bna2: dom.bna2Input?.value ?? "",
       });
       renderPaymentTotals();
     });
   }
+
+  renderPaymentTotals();
 }
 
 function updatePaymentsStateAndRender() {
@@ -345,25 +364,49 @@ function renderPaymentTotals() {
     }
   }
 
-  const bna = parseAmountInput(dom.bnaInput?.value);
-  const operatorCash = parseAmountInput(dom.operatorCashInput?.value);
+  const selfServiceOpt1 = parseAmountInput(dom.selfServiceOpt1Input?.value);
+  const selfServiceOpt2 = parseAmountInput(dom.selfServiceOpt2Input?.value);
+  const operatorCash1 = parseAmountInput(dom.operatorCash1Input?.value);
+  const operatorCash2 = parseAmountInput(dom.operatorCash2Input?.value);
   const coinGiven = parseAmountInput(dom.coinGivenInput?.value);
   const coinReceived = parseAmountInput(dom.coinReceivedInput?.value);
-  const coinBalance = coinReceived - coinGiven;
+  const bna1 = parseAmountInput(dom.bna1Input?.value);
+  const bna2 = parseAmountInput(dom.bna2Input?.value);
   const totalCarte = rowTotals.carte || 0;
   const totalContoLocale = rowTotals["conto-locale"] || 0;
-  const cash = dailyTotals.grandAmount - totalCarte - totalContoLocale + bna;
-  const actualCash = operatorCash + coinBalance;
-  const difference = actualCash - cash;
+  const digitalTotal = roundAmount(totalCarte + totalContoLocale);
+  const cashTotal = roundAmount(
+    selfServiceOpt1 +
+      selfServiceOpt2 +
+      operatorCash1 +
+      operatorCash2 +
+      coinReceived -
+      coinGiven,
+  );
+  const bnaTotal = roundAmount(bna1 + bna2);
+  const dailyCashTotal = roundAmount(cashTotal + bnaTotal);
+  const reconciliation = roundAmount(
+    dailyTotals.grandAmount - digitalTotal - cashTotal,
+  );
 
-  dom.cash.textContent = `€${formatAmount(cash)}`;
-  dom.cashFormula.textContent = `${formatAmount(dailyTotals.grandAmount)} - ${formatAmount(totalCarte)} - ${formatAmount(totalContoLocale)} + ${formatAmount(bna)} = ${formatAmount(cash)}`;
-
-  dom.actualCash.textContent = `€${formatAmount(actualCash)}`;
-  dom.actualCashFormula.textContent = `${formatAmount(operatorCash)} + ${formatAmount(coinReceived)} - ${formatAmount(coinGiven)} = ${formatAmount(actualCash)}`;
-
-  dom.cashDifference.textContent = `€${formatAmount(difference)}`;
-  dom.cashDifferenceFormula.textContent = `${formatAmount(actualCash)} - ${formatAmount(cash)} = ${formatAmount(difference)}`;
+  dom.digitalPaymentsTotal.textContent = `€${formatAmount(digitalTotal)}`;
+  dom.cashPaymentsTotal.textContent = `€${formatAmount(cashTotal)}`;
+  dom.cashPaymentsFormula.textContent =
+    `${formatAmount(selfServiceOpt1)} + ${formatAmount(selfServiceOpt2)} + ` +
+    `${formatAmount(operatorCash1)} + ${formatAmount(operatorCash2)} + ` +
+    `${formatAmount(coinReceived)} - ` +
+    `${formatAmount(coinGiven)} = ${formatAmount(cashTotal)}`;
+  dom.bnaTotal.textContent = `€${formatAmount(bnaTotal)}`;
+  dom.bnaFormula.textContent =
+    `${formatAmount(bna1)} + ${formatAmount(bna2)} = ${formatAmount(bnaTotal)}`;
+  dom.dailyCashTotal.textContent = `€${formatAmount(dailyCashTotal)}`;
+  dom.dailyCashTotalFormula.textContent =
+    `${formatAmount(cashTotal)} + ${formatAmount(bnaTotal)} = ` +
+    `${formatAmount(dailyCashTotal)}`;
+  dom.paymentReconciliation.textContent = `€${formatAmount(reconciliation)}`;
+  dom.paymentReconciliationFormula.textContent =
+    `${formatAmount(dailyTotals.grandAmount)} - ${formatAmount(digitalTotal)} - ` +
+    `${formatAmount(cashTotal)} = ${formatAmount(reconciliation)}`;
 }
 
 function loadPaymentsState() {
@@ -394,10 +437,14 @@ function loadPaymentsState() {
 
 function loadExtraState() {
   const fallback = {
-    bna: "",
-    operatorCash: "",
+    selfServiceOpt1: "",
+    selfServiceOpt2: "",
+    operatorCash1: "",
+    operatorCash2: "",
     coinGiven: "",
     coinReceived: "",
+    bna1: "",
+    bna2: "",
   };
 
   try {
@@ -406,10 +453,14 @@ function loadExtraState() {
     const parsed = JSON.parse(raw);
 
     return {
-      bna: parsed.bna ?? "",
-      operatorCash: parsed.operatorCash ?? "",
+      selfServiceOpt1: parsed.selfServiceOpt1 ?? parsed.bna ?? "",
+      selfServiceOpt2: parsed.selfServiceOpt2 ?? "",
+      operatorCash1: parsed.operatorCash1 ?? parsed.operatorCash ?? "",
+      operatorCash2: parsed.operatorCash2 ?? "",
       coinGiven: parsed.coinGiven ?? "",
       coinReceived: parsed.coinReceived ?? parsed.coinBalance ?? "",
+      bna1: parsed.bna1 ?? "",
+      bna2: parsed.bna2 ?? "",
     };
   } catch {
     return fallback;

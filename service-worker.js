@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v10";
 const CACHE_NAME = `totalizzatori-${CACHE_VERSION}`;
 const APP_ROOT = new URL("./", self.registration.scope);
 
@@ -7,10 +7,12 @@ const FILES_TO_CACHE = [
   "./index.html",
   "./totalizzatori.html",
   "./chiusura.html",
+  "./report.html",
   "./calcolatrice.html",
   "./auth.js",
   "./script.js",
   "./chiusura.js",
+  "./report.js",
   "./calcolatrice.js",
   "./styles.css",
   "./favicon.svg",

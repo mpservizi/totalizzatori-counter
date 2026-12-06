@@ -69,20 +69,19 @@ https://[username].github.io/totalizzatori-counter/
 - Importa automaticamente litri, prezzo e importo per ciascun carburante
 - Permette di modificare litri e prezzo; importi e totale giornata si aggiornano automaticamente
 - Mostra il totale giornata senza sommare i litri dei diversi carburanti
-- Tabella metodi di pagamento (Indoor/Outdoor):
-  - Carte di credito
-  - Conto locale
-- Campi aggiuntivi:
-  - BNA (prelievi self-service)
-  - Contanti operatore
-  - Monete date/ricevute
-- Calcoli automatici:
-  - Contanti calcolati = totale - carte - conto locale + BNA
-  - Contanti rilevati = contanti operatore + monete ricevute - monete date
-  - Differenza = rilevati - calcolati
-- Tutte le formule visibili per verifica operatore
+- Sezione **Digital Payments** con carte e carte locali, separate per pagamenti interni ed esterni e con totale
+- Sezione **Cash Payments** con Self-service Opt 1 e Opt 2, Operator cash 1 e 2, monete in entrata e in uscita, con totale
+- Sezione **Payments while closed** con BNA 1 e 2, totale BNA e totale contanti giornata
+- Controllo automatico: totale carburanti - totale pagamenti digitali - totale pagamenti cash (esclusi i BNA)
+- Formule visibili per verificare i totali e la riconciliazione
 
-### 4. **Calcolatrice** (`calcolatrice.html`)
+### 4. **Report giornaliero** (`report.html`)
+
+- Riepilogo compatto dei totali carburanti, pagamenti digitali e cash
+- Dettaglio carburanti, carte, contanti operatore, self-service e BNA
+- Risultato del controllo pagamenti, pronto per uno screenshot o la stampa
+
+### 5. **Calcolatrice** (`calcolatrice.html`)
 
 - Sommatore di voci libere
 - Inserisci importo e premi Invio
@@ -97,8 +96,8 @@ Tutti i dati sono salvati nel browser tramite `localStorage`:
 
 - **PRICE_STORAGE_KEY**: Prezzi al litro (SSP, Gasolio, GPL)
 - **DAILY_TOTALS_KEY**: Totalizzatori della giornata (litri, prezzi e importi per carburante e totale giornata)
-- **CLOSING_PAYMENTS_KEY**: Metodi di pagamento (carte, conto locale)
-- **CLOSING_EXTRA_KEY**: Campi extra di chiusura (BNA, contanti, monete)
+- **CLOSING_PAYMENTS_KEY**: Metodi di pagamento digitali (carte, carte locali)
+- **CLOSING_EXTRA_KEY**: Pagamenti cash, prelievi BNA e contanti operatore
 - **CLOSING_PRODUCT_TOTALS_KEY**: Valori modificabili per carburante nella chiusura
 - **CALCULATOR_STORAGE_KEY**: Voci della calcolatrice
 
@@ -119,9 +118,11 @@ totalizzatori_counter/
 ├── index.html              # Menu principale
 ├── totalizzatori.html      # Pagina totalizzatori
 ├── chiusura.html           # Pagina chiusura giornata
+├── report.html             # Report compatto della giornata
 ├── calcolatrice.html       # Pagina calcolatrice
 ├── script.js               # Logica totalizzatori
 ├── chiusura.js             # Logica chiusura giornata
+├── report.js               # Logica report giornaliero
 ├── calcolatrice.js         # Logica calcolatrice
 ├── styles.css              # Stile unico per tutte le pagine
 ├── service-worker.js       # Service Worker per offline

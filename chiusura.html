@@ -25,8 +25,13 @@
       <section class="panel quick-links" aria-label="Pages">
         <a class="btn btn-outline" href="index.html">Home</a>
         <a class="btn btn-outline" href="totalizzatori.html">Counters</a>
+        <a class="btn btn-outline" href="report.html">Daily report</a>
         <a class="btn btn-outline" href="calcolatrice.html">Calculator</a>
-        <button class="btn btn-outline quick-link-logout" type="button" data-logout>
+        <button
+          class="btn btn-outline quick-link-logout"
+          type="button"
+          data-logout
+        >
           Logout
         </button>
       </section>
@@ -134,14 +139,16 @@
           </table>
         </div>
         <article class="closing-card closing-total-card">
-          <p class="closing-label">Daily total</p>
-          <p id="closingAmount" class="closing-value">€0.00</p>
+          <div class="closing-total-line">
+            <p class="closing-label">Daily total</p>
+            <p id="closingAmount" class="closing-value">€0.00</p>
+          </div>
         </article>
         <p class="subtitle">Edit if needed.</p>
       </section>
 
-      <section class="panel" aria-label="Payments and cash">
-        <h2>Payments & cash</h2>
+      <section class="panel" aria-label="Digital Payments">
+        <h2>Digital Payments</h2>
         <div class="table-wrap">
           <table class="closing-table responsive-table">
             <thead>
@@ -154,7 +161,7 @@
             </thead>
             <tbody>
               <tr data-payment-row="carte">
-                <td data-label="Type">Cards</td>
+                <td data-label="Type">Card</td>
                 <td data-label="Inside">
                   <input
                     class="closing-input indoor"
@@ -174,7 +181,7 @@
                 <td class="money row-total" data-label="Total">€0.00</td>
               </tr>
               <tr data-payment-row="conto-locale">
-                <td data-label="Type">Local account</td>
+                <td data-label="Type">Local card</td>
                 <td data-label="Inside">
                   <input
                     class="closing-input indoor"
@@ -196,12 +203,21 @@
             </tbody>
           </table>
         </div>
+        <article class="closing-card closing-total-card">
+          <div class="closing-total-line">
+            <p class="closing-label">Digital payments total</p>
+            <p id="digitalPaymentsTotal" class="closing-value">€0.00</p>
+          </div>
+        </article>
+      </section>
 
+      <section class="panel" aria-label="Cash Payments">
+        <h2>Cash Payments</h2>
         <div class="closing-calc-grid">
-          <label class="price-field" for="bnaInput">
-            <span>Self-service</span>
+          <label class="price-field" for="selfServiceOpt1Input">
+            <span>Opt 1</span>
             <input
-              id="bnaInput"
+              id="selfServiceOpt1Input"
               class="closing-input"
               type="text"
               inputmode="decimal"
@@ -209,10 +225,10 @@
             />
           </label>
 
-          <label class="price-field" for="operatorCashInput">
-            <span>Operator cash</span>
+          <label class="price-field" for="selfServiceOpt2Input">
+            <span>Opt 2</span>
             <input
-              id="operatorCashInput"
+              id="selfServiceOpt2Input"
               class="closing-input"
               type="text"
               inputmode="decimal"
@@ -220,10 +236,21 @@
             />
           </label>
 
-          <label class="price-field" for="coinGivenInput">
-            <span>Coins out</span>
+          <label class="price-field" for="operatorCash1Input">
+            <span>Operator cash 1</span>
             <input
-              id="coinGivenInput"
+              id="operatorCash1Input"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0.00"
+            />
+          </label>
+
+          <label class="price-field" for="operatorCash2Input">
+            <span>Operator cash 2</span>
+            <input
+              id="operatorCash2Input"
               class="closing-input"
               type="text"
               inputmode="decimal"
@@ -242,24 +269,85 @@
             />
           </label>
 
-          <article class="closing-card">
-            <p class="closing-label">Cash expected</p>
-            <p id="closingCash" class="closing-value">€0.00</p>
-            <p id="closingCashFormula" class="subtitle"></p>
-          </article>
+          <label class="price-field" for="coinGivenInput">
+            <span>Coins out</span>
+            <input
+              id="coinGivenInput"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0.00"
+            />
+          </label>
 
-          <article class="closing-card">
-            <p class="closing-label">Cash counted</p>
-            <p id="actualCash" class="closing-value">€0.00</p>
-            <p id="actualCashFormula" class="subtitle"></p>
-          </article>
-
-          <article class="closing-card">
-            <p class="closing-label">Difference</p>
-            <p id="cashDifference" class="closing-value">€0.00</p>
-            <p id="cashDifferenceFormula" class="subtitle"></p>
+          <article class="closing-card closing-total-card">
+            <div class="closing-total-line">
+              <p class="closing-label">Cash payments total</p>
+              <p id="cashPaymentsTotal" class="closing-value">€0.00</p>
+            </div>
+            <p id="cashPaymentsFormula" class="subtitle"></p>
           </article>
         </div>
+      </section>
+
+      <section class="panel" aria-label="Payments while closed">
+        <h2>Payments while closed</h2>
+        <p class="subtitle">
+          Cash withdrawn by employees from the self-service Opt while the
+          distributor is closed.
+        </p>
+        <div class="closing-calc-grid">
+          <label class="price-field" for="bna1Input">
+            <span>BNA 1</span>
+            <input
+              id="bna1Input"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0.00"
+            />
+          </label>
+
+          <label class="price-field" for="bna2Input">
+            <span>BNA 2</span>
+            <input
+              id="bna2Input"
+              class="closing-input"
+              type="text"
+              inputmode="decimal"
+              placeholder="0.00"
+            />
+          </label>
+
+          <article class="closing-card closing-total-card">
+            <div class="closing-total-line">
+              <p class="closing-label">BNA total</p>
+              <p id="bnaTotal" class="closing-value">€0.00</p>
+            </div>
+            <p id="bnaFormula" class="subtitle"></p>
+          </article>
+        </div>
+
+      </section>
+
+      <section class="panel" aria-label="Payment control">
+        <h2>Payment control</h2>
+        <article class="closing-card closing-total-card">
+          <div class="closing-total-line">
+            <p class="closing-label">Daily cash total</p>
+            <p id="dailyCashTotal" class="closing-value">€0.00</p>
+          </div>
+          <p id="dailyCashTotalFormula" class="subtitle"></p>
+        </article>
+        <article class="closing-card closing-total-card">
+          <div class="closing-total-line">
+            <p class="closing-label">
+              Total fuels - digital payments - cash payments
+            </p>
+            <p id="paymentReconciliation" class="closing-value">€0.00</p>
+          </div>
+          <p id="paymentReconciliationFormula" class="subtitle"></p>
+        </article>
       </section>
     </main>
 
